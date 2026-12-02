@@ -4,8 +4,6 @@
 
   const canvas = document.getElementById("show");
   const ctx = canvas.getContext("2d", { alpha: false, desynchronized: true });
-  const welcome = document.getElementById("welcome");
-  const welcomeName = document.getElementById("welcome-name");
   const fileInput = document.getElementById("photo-file");
   const controls = document.getElementById("controls");
   const soundtrack = document.getElementById("soundtrack");
@@ -38,7 +36,6 @@
   const query = new URLSearchParams(location.search);
   let name = query.has("name") ? query.get("name") : storage.get("drone-show-name", "Junior");
   name = String(name || "").trim().slice(0, 24);
-  welcomeName.value = name;
   let photoSrc = query.get("photo") || window.PHOTO_SRC || "";
   let sourceImage = null;
   let analysis = null;
@@ -996,7 +993,6 @@
   async function loadPhoto(src) {
     if (!src) {
       sourceImage = null; analysis = null; drones = []; eyeDots = [];
-      welcome.classList.remove("hidden");
       makeLayout();
       return;
     }
@@ -1006,19 +1002,16 @@
       try {
         sourceImage = img;
         analysis = processImage(img, null, true);
-        welcome.classList.add("hidden");
         makeLayout();
         buildDrones();
       } catch (err) {
         console.error("Could not read this photo locally:", err);
         sourceImage = null; analysis = null; drones = []; eyeDots = [];
-        welcome.classList.remove("hidden");
       }
     };
     img.onerror = () => {
       console.error("Could not load the selected photo.");
       sourceImage = null; analysis = null; drones = []; eyeDots = [];
-      welcome.classList.remove("hidden");
     };
     img.src = src;
   }
@@ -1468,7 +1461,6 @@
 
   function setName(value) {
     name = String(value || "").trim().slice(0, 24);
-    welcomeName.value = name;
     storage.set("drone-show-name", name);
     makeLayout();
     if (analysis) buildDrones();
@@ -1476,8 +1468,6 @@
 
   function choosePhoto() { fileInput.click(); }
 
-  document.getElementById("welcome-choose").addEventListener("click", choosePhoto);
-  welcomeName.addEventListener("input", () => setName(welcomeName.value));
   fileInput.addEventListener("change", () => {
     const file = fileInput.files && fileInput.files[0];
     if (!file) return;
@@ -1575,4 +1565,5 @@
   if (soundEnabled) startSoundtrack();
   requestAnimationFrame(animate);
 })();
+
 
