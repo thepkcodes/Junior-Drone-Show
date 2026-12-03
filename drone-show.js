@@ -34,7 +34,7 @@
   };
 
   const query = new URLSearchParams(location.search);
-  let name = query.has("name") ? query.get("name") : storage.get("drone-show-name", "Pookiee Junior");
+  let name = query.has("name") ? query.get("name") : storage.get("drone-show-name", "Pookiee Babygirl");
   name = String(name || "").trim().slice(0, 24);
   let photoSrc = query.get("photo") || window.PHOTO_SRC || "";
   let sourceImage = null;
